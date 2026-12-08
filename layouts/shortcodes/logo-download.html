@@ -1,0 +1,11 @@
+{{/* Preview of an image in assets/, with a link to download the original. */}}
+{{ $img := resources.Get (.Get "src") }}
+{{ if not $img }}{{ errorf "logo-download: %q not found in assets/" (.Get "src") }}{{ end }}
+{{ $thumb := $img.Resize "800x webp q85" }}
+<figure class="logo-download">
+  <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ .Get "label" }}" loading="lazy">
+  <figcaption>
+    <a href="{{ $img.RelPermalink }}" download>Scarica {{ .Get "label" }}</a>
+    (PNG, {{ $img.Width }}×{{ $img.Height }})
+  </figcaption>
+</figure>

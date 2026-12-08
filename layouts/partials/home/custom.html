@@ -1,0 +1,25 @@
+{{/* Based on the theme's "landing" layout, with a wider, left-aligned body. */}}
+<article class="pb-16 pt-12 sm:pt-20">
+  <header class="mx-auto max-w-4xl text-center">
+    <h1 class="landing-rise text-balance text-5xl font-black leading-[1.05] tracking-tighter text-neutral-900 dark:text-white sm:text-7xl">
+      {{ .Title | emojify }}
+    </h1>
+    {{ with .Params.heroLead }}
+      <p class="landing-rise landing-rise-1 mx-auto mt-6 max-w-3xl text-balance text-xl leading-8 text-neutral-600 dark:text-neutral-300 sm:text-2xl sm:leading-9">
+        {{ . | markdownify }}
+      </p>
+    {{ end }}
+    {{ with .Params.heroButtons }}
+      <div class="landing-rise landing-rise-2 mt-9 flex flex-wrap items-center justify-center gap-4">
+        {{ range . }}
+          {{ partial "conf-button.html" . }}
+        {{ end }}
+      </div>
+    {{ end }}
+    <div class="landing-rise landing-rise-3 mt-8">{{ partial "social-links.html" . }}</div>
+  </header>
+  <section class="conf-content landing-rise landing-rise-3 prose prose-lg mt-12 max-w-none dark:prose-invert">
+    {{ .Content }}
+  </section>
+  <footer class="mt-10">{{ partial "social-links.html" . }}</footer>
+</article>

@@ -1,0 +1,25 @@
+/* Homepage: running text stays in a readable centred column,
+   while card grids (.not-prose) use the full page width. */
+.conf-content {
+  max-width: none;
+}
+
+.conf-content > :not(.not-prose) {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+/* Ten social icons: two even rows of five on narrow screens. */
+@media (max-width: 40rem) {
+  .social-links {
+    display: grid;
+    grid-template-columns: repeat(5, max-content);
+    justify-content: center;
+  }
+}
+
+/* Press kit: keep the square and vertical logo previews from filling the screen. */
+.logo-download img {
+  max-height: 20rem;
+  width: auto;
+}
